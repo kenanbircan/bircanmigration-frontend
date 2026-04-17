@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subclass 482 Assessment | Bircan Migration & Education</title>
+  <style>
+    :root {
+      --navy:#0b1f3a; --navy-2:#112b52; --blue:#2f6fed; --blue-soft:#eef4ff; --text:#172033;
+      --muted:#5f6b7d; --line:#dce4ef; --bg:#f6f9fc; --white:#ffffff; --success:#0f9d58;
+      --warning:#d97706; --danger:#b42318; --shadow:0 12px 36px rgba(11,31,58,.08); --radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f8fbff 0%, #f3f7fc 100%);color:var(--text)}
+    a{text-decoration:none;color:inherit}.container{width:min(1380px,calc(100% - 32px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(220,228,239,.9)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 10px 24px rgba(47,111,237,.22)}
+    .brand-text strong{display:block;font-size:15px;color:var(--navy)} .brand-text span{font-size:12px;color:var(--muted)}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .btn{border:0;border-radius:14px;cursor:pointer;font-weight:700;padding:14px 18px;transition:.18s ease;font-size:14px}
+    .btn:hover{transform:translateY(-1px)} .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 12px 24px rgba(47,111,237,.18)}
+    .btn-secondary{background:#fff;color:var(--navy);border:1px solid var(--line)} .btn-ghost{background:var(--blue-soft);color:var(--navy);border:1px solid #dbe7ff}
+    .hero{padding:38px 0 24px}.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:24px;align-items:stretch}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-main,.hero-side{padding:30px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--blue);box-shadow:0 0 0 6px rgba(47,111,237,.12)}
+    h1{margin:0 0 12px;color:var(--navy);line-height:1.04;font-size:clamp(34px,5vw,56px);max-width:850px}
+    .lead{font-size:16px;line-height:1.75;color:var(--muted);max-width:860px;margin:0 0 24px}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hero-stat{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#fff,#f8fbff)}
+    .hero-stat strong{display:block;color:var(--navy);font-size:20px;margin-bottom:6px}.hero-stat span{color:var(--muted);font-size:13px;line-height:1.55}
+    .mini-list{display:grid;gap:12px}.mini-item{border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:16px;color:var(--muted);line-height:1.6;font-size:14px}
+    .mini-item strong{display:block;color:var(--navy);margin-bottom:4px}
+    .shell{display:grid;grid-template-columns:290px 1fr 360px;gap:24px;padding-bottom:40px;align-items:start}.sticky{position:sticky;top:88px}
+    .sidebar,.content,.summary{padding:20px}.step-nav{display:grid;gap:10px}
+    .step-btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:16px;padding:14px;text-align:left;cursor:pointer;transition:.18s ease}
+    .step-btn small{display:block;color:var(--muted);margin-top:4px}.step-btn.active,.step-btn:hover{border-color:#b9cbef;background:var(--blue-soft);color:var(--navy)}
+    .progress-wrap{margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid var(--line)}
+    .progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--navy);font-size:13px;font-weight:700;margin-bottom:10px}
+    .progress-bar{height:10px;border-radius:999px;overflow:hidden;background:#dfe8f6}.progress-bar span{display:block;height:100%;width:0%;background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:999px}
+    .content-section{display:none}.content-section.active{display:block}.section-title{margin:6px 0 8px;color:var(--navy);font-size:30px}.section-intro{margin:0 0 22px;color:var(--muted);line-height:1.75}
+    .grid-2,.grid-3{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.field.full{grid-column:1 / -1}.field label{font-weight:700;color:var(--navy);font-size:14px}.field small{color:var(--muted);font-size:12px;line-height:1.55}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px;font-size:14px;color:var(--text);outline:none;transition:.18s ease}
+    textarea{min-height:110px;resize:vertical} input:focus,select:focus,textarea:focus{border-color:#8eb0f4;box-shadow:0 0 0 4px rgba(47,111,237,.10)}
+    .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .choice{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff;cursor:pointer;transition:.18s ease;min-height:218px}
+    .choice:hover,.choice.selected{border-color:#8eb0f4;background:linear-gradient(180deg,#fff,#f3f8ff);box-shadow:0 14px 30px rgba(47,111,237,.10);transform:translateY(-2px)}
+    .choice input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .tag{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid #dbe7ff;margin-bottom:12px}
+    .plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}.plan-name{font-size:20px;font-weight:800;color:var(--navy)}.plan-price{font-size:30px;font-weight:900;color:var(--navy)}
+    .checklist{margin:0;padding-left:18px;color:var(--muted);line-height:1.75;font-size:13px}
+    .inline-options{display:flex;flex-wrap:wrap;gap:10px}.pill{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:12px 14px;background:#fff;cursor:pointer;transition:.18s ease;color:var(--text);font-size:14px}
+    .pill input{position:absolute;opacity:0}.pill.active{background:var(--blue-soft);border-color:#9db8f0;color:var(--navy)}
+    .controls{display:flex;justify-content:space-between;gap:14px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+    .score{border-radius:20px;padding:22px;text-align:center;background:linear-gradient(180deg,#f5f9ff,#fff);border:1px solid #d6e3fb;margin-bottom:14px}.score strong{display:block;color:var(--navy);font-size:44px}.score span{color:var(--muted);font-size:13px}
+    .summary-box{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;margin-bottom:14px}.summary-box h3{margin:0 0 12px;color:var(--navy);font-size:17px}
+    .summary-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #e7edf6;font-size:13px}.summary-line:last-child{border-bottom:none}.summary-line span:first-child{color:var(--muted)}
+    .notice{padding:14px 16px;border-radius:16px;background:#f7f9fd;border-left:4px solid var(--blue);color:var(--muted);line-height:1.65;font-size:13px;margin-bottom:14px}
+    .checkout-panel{border-radius:20px;padding:18px;border:1px solid #d9e5fb;background:linear-gradient(180deg,#f7faff,#fff)} .checkout-panel h3{margin-top:0;color:var(--navy)}
+    .status{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:13px;display:none;line-height:1.65}.status.show{display:block}.status.ok{background:#eefaf4;border:1px solid #c7ead6;color:#11613c}.status.warn{background:#fff8ee;border:1px solid #f3ddb9;color:#8a5100}.status.error{background:#fff1f2;border:1px solid #fecdd3;color:#b42318}
+    .review-box{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff;margin-bottom:16px}.review-box h4{margin:0 0 10px;color:var(--navy)}
+    .declaration{display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#f8fbff;border:1px solid #dbe6fb}
+    .footer-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7}
+    @media (max-width:1180px){.shell{grid-template-columns:1fr}.sticky{position:static}}
+    @media (max-width:900px){.hero-grid,.choice-grid,.grid-2,.grid-3,.hero-stats{grid-template-columns:1fr}.topbar-inner{flex-wrap:wrap}.controls{flex-direction:column-reverse}.controls>div{width:100%;display:flex;gap:10px}.controls .btn{flex:1}.top-actions{width:100%}.top-actions .btn{flex:1}}
+    .test-toolbar{margin:0 0 24px;padding:20px;border:1px solid #cfe0ff;border-radius:22px;background:linear-gradient(180deg,#eef4ff 0%, #ffffff 100%);box-shadow:0 12px 30px rgba(47,111,237,.08)}
+    .test-toolbar h3{margin:0 0 8px;color:var(--navy);font-size:22px}.test-toolbar p{margin:0 0 16px;color:var(--muted);line-height:1.7;font-size:14px}
+    .test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.test-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .test-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#0b1f3a;background:#fff;border:1px solid #dbe7ff}
+    .test-chip::before{content:"";width:8px;height:8px;border-radius:999px;background:#0f9d58;box-shadow:0 0 0 6px rgba(15,157,88,.12)}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">BM</div>
+        <div class="brand-text">
+          <strong>Bircan Migration &amp; Education</strong>
+          <span>Australian migration information and AI visa assessments</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-secondary" href="cancel.html">Cancel</a>
+        <a class="btn btn-primary" href="#assessmentStart">Start Assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card hero-main">
+          <div class="eyebrow">Subclass 482 assessment</div>
+          <h1>Subclass 482 backend test mode</h1>
+          <p class="lead">This frontend is ready for Render Static hosting and connects directly to the Bircan Migration backend on Render. It bypasses your current website host and its ModSecurity rules.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>3 paid plans</strong><span>Instant $300, 24 Hours $250, and 3 Days $150.</span></div>
+            <div class="hero-stat"><strong>Full 482 intake</strong><span>Covers sponsor, nomination, stream, occupation, experience, English, family, compliance, insurance, and documents.</span></div>
+            <div class="hero-stat"><strong>Render-ready</strong><span>Prepared for assessment submission, Stripe Checkout, payment confirmation, PDF generation, and email delivery.</span></div>
+          </div>
+        </div>
+        <div class="card hero-side">
+          <div class="eyebrow">How it works</div>
+          <div class="mini-list">
+            <div class="mini-item"><strong>Step 1</strong>Client selects the turnaround and payment plan.</div>
+            <div class="mini-item"><strong>Step 2</strong>Client completes the full Subclass 482 assessment wizard.</div>
+            <div class="mini-item"><strong>Step 3</strong>Client reviews the case and proceeds to Stripe checkout.</div>
+            <div class="mini-item"><strong>Step 4</strong>After payment, the backend confirms the payment and delivers the PDF by email.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="test-toolbar">
+      <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Test mode</div>
+          <h3>Backend test frontend with saved dummy answers</h3>
+          <p>This page is set up for repeated end-to-end testing of Stripe checkout, analysis, PDF generation, and email delivery through your backend. The dummy answers are saved locally and can be reloaded instantly.</p>
+        </div>
+        <div class="test-chip">Auto-fill enabled</div>
+      </div>
+      <div class="test-grid">
+        <div class="field">
+          <label>Test full name</label>
+          <input id="testFullName" value="John Smith" />
+          <small>This updates the assessment payload before submission.</small>
+        </div>
+        <div class="field">
+          <label>Test email for PDF delivery</label>
+          <input id="testEmail" type="email" value="john.smith@testmail.com" />
+          <small>Set this to your real email when you want to test actual PDF delivery.</small>
+        </div>
+        <div class="field">
+          <label>Test phone</label>
+          <input id="testPhone" value="+61412345678" />
+          <small>Saved in local storage for repeat runs.</small>
+        </div>
+      </div>
+      <div class="test-actions">
+        <button type="button" class="btn btn-primary" id="loadTestDataBtn">Load Dummy Test Data</button>
+        <button type="button" class="btn btn-secondary" id="jumpToReviewBtn">Jump to Review</button>
+        <button type="button" class="btn btn-ghost" id="saveTestProfileBtn">Save Test Profile</button>
+        <button type="button" class="btn btn-ghost" id="clearSavedTestBtn">Reset Saved Test Profile</button>
+        <button type="button" class="btn btn-primary" id="payNowTestBtn">Proceed to Secure Payment</button>
+      </div>
+    </section>
+
+    <form id="assessmentForm" action="javascript:void(0);" method="post" novalidate onsubmit="return false;">
+      <div class="shell" id="assessmentStart">
+        <aside class="card sticky sidebar">
+          <div class="eyebrow">Assessment steps</div>
+          <div class="step-nav" id="stepNav"></div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Progress</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progress-bar"><span id="progressFill"></span></div>
+          </div>
+        </aside>
+
+        <section class="card content">
+          <div id="sections"></div>
+          <div class="controls">
+            <button type="button" class="btn btn-secondary" id="prevBtn">Back</button>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn btn-ghost" id="saveBtn">Save Draft JSON</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card sticky summary">
+          <div class="eyebrow">Live case summary</div>
+          <div class="score">
+            <strong id="readinessScore">0%</strong>
+            <span>completion snapshot based on answers entered</span>
+          </div>
+
+          <div class="summary-box">
+            <h3>Selected plan</h3>
+            <div id="planSummary">No plan selected yet.</div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Applicant snapshot</h3>
+            <div id="applicantSummary"></div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Assessment highlights</h3>
+            <div id="highlightSummary"></div>
+          </div>
+
+          <div class="notice">
+            This page is hosted separately so it bypasses your website host firewall and talks directly to the Bircan Migration backend on Render.
+          </div>
+
+          <div class="checkout-panel">
+            <h3>Secure payment handoff</h3>
+            <div style="color:var(--muted); font-size:13px; line-height:1.7; margin-bottom:14px;">On the review step, the button will submit the assessment to your backend, create a Stripe Checkout Session, and redirect the client to secure payment.</div>
+            <div id="statusBox" class="status"></div>
+            <div class="footer-note">
+              Backend routes used:<br>
+              <code>POST /api/assessment/submit</code><br>
+              <code>POST /api/payments/create-checkout-session</code><br>
+              <code>POST /api/payments/confirm</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const BACKEND_BASE_URL = "https://bircan-migration-backend.onrender.com";
+
+    const steps = [
+      {
+        id: 'plan', title: 'Select plan', subtitle: 'Choose turnaround and price',
+        html: `
+          <div class="content-section active" data-step="plan">
+            <div class="eyebrow">Step 1</div>
+            <h2 class="section-title">Choose the assessment plan</h2>
+            <p class="section-intro">The client selects the service level first. This plan is then carried into the Stripe payment, PDF letter workflow, and delivery timeframe.</p>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="servicePlan" value="instant" data-label="Instant" data-price="300" />
+                <div class="tag">Fastest</div>
+                <div class="plan-top"><div class="plan-name">Instant</div><div class="plan-price">$300</div></div>
+                <ul class="checklist"><li>Priority queue handling</li><li>Fastest professional turnaround</li><li>PDF advice letter emailed after payment</li></ul>
+              </label>
+              <label class="choice selected">
+                <input type="radio" name="servicePlan" value="24 hours" data-label="24 Hours" data-price="250" checked />
+                <div class="tag">Most Popular</div>
+                <div class="plan-top"><div class="plan-name">24 Hours</div><div class="plan-price">$250</div></div>
+                <ul class="checklist"><li>Commercial standard turnaround</li><li>Professional written assessment</li><li>PDF advice letter emailed after payment</li></ul>
+              </label>
+              <label class="choice">
+                <input type="radio" name="servicePlan" value="3 days" data-label="3 Days" data-price="150" />
+                <div class="tag">Best Value</div>
+                <div class="plan-top"><div class="plan-name">3 Days</div><div class="plan-price">$150</div></div>
+                <ul class="checklist"><li>Lower-cost paid option</li><li>Suitable for non-urgent cases</li><li>PDF advice letter emailed after payment</li></ul>
+              </label>
+            </div>
+          </div>`
+      },
+      {
+        id: 'details', title: 'Client details', subtitle: 'Contact and personal details',
+        html: `
+          <div class="content-section" data-step="details">
+            <div class="eyebrow">Step 2</div>
+            <h2 class="section-title">Client details</h2>
+            <p class="section-intro">Collect the information needed for the assessment file, payment metadata, and PDF letter delivery.</p>
+            <div class="grid-2">
+              <div class="field"><label>Full name</label><input name="fullName" placeholder="Client full name" /></div>
+              <div class="field"><label>Email address</label><input type="email" name="email" placeholder="client@example.com" /></div>
+              <div class="field"><label>Phone number</label><input name="phone" placeholder="Phone number" /></div>
+              <div class="field"><label>Date of birth</label><input type="date" name="dob" /></div>
+              <div class="field"><label>Country of citizenship</label><input name="citizenship" placeholder="Country" /></div>
+              <div class="field"><label>Current country of residence</label><input name="residenceCountry" placeholder="Country" /></div>
+              <div class="field"><label>Current location</label><select name="location"><option value="">Select</option><option>In Australia</option><option>Outside Australia</option></select></div>
+              <div class="field"><label>Current visa status if in Australia</label><select name="currentVisa"><option value="">Select</option><option>Substantive visa</option><option>Bridging visa</option><option>No current visa</option><option>Outside Australia</option><option>Unsure</option></select></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'sponsorship', title: 'Sponsorship', subtitle: 'Employer and nomination details',
+        html: `
+          <div class="content-section" data-step="sponsorship">
+            <div class="eyebrow">Step 3</div>
+            <h2 class="section-title">Sponsorship and nomination</h2>
+            <p class="section-intro">This step checks the employer position, nomination status, intended stream, occupation details, and role location.</p>
+            <div class="field"><label>Do you have an employer willing to sponsor you?</label>
+              <div class="inline-options">
+                <label class="pill active"><input type="radio" name="hasSponsor" value="Yes" checked />Yes</label>
+                <label class="pill"><input type="radio" name="hasSponsor" value="No" />No</label>
+                <label class="pill"><input type="radio" name="hasSponsor" value="Unsure" />Unsure</label>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Employer / business name</label><input name="employerName" placeholder="Employer name" /></div>
+              <div class="field"><label>Nomination status</label><select name="nominationStatus"><option value="">Select</option><option>Approved</option><option>Lodged and pending</option><option>Not yet lodged</option><option>Unsure</option></select></div>
+              <div class="field"><label>482 stream</label><select name="stream"><option value="">Select</option><option>Core Skills</option><option>Specialist Skills</option><option>Labour Agreement</option><option>Unsure</option></select></div>
+              <div class="field"><label>Nominated occupation</label><input name="occupation" placeholder="Occupation title" /></div>
+              <div class="field"><label>Occupation list / stream basis</label><select name="occupationList"><option value="">Select</option><option>Core Skills Occupation List</option><option>Specialist Skills eligible role</option><option>Labour Agreement role</option><option>Unsure</option></select></div>
+              <div class="field"><label>Proposed annual salary (AUD)</label><input type="number" name="salary" placeholder="85000" /></div>
+              <div class="field"><label>Work location in Australia</label><input name="employmentLocation" placeholder="City / state / region" /></div>
+              <div class="field"><label>Expected employment start date</label><input type="date" name="startDate" /></div>
+            </div>
+            <div class="field"><label>Explain the sponsorship position</label><textarea name="sponsorshipNotes" placeholder="Add details about sponsor status, nomination timing, occupation fit, and employer readiness."></textarea></div>
+          </div>`
+      },
+      {
+        id: 'skills', title: 'Skills & work', subtitle: 'Qualifications and experience',
+        html: `
+          <div class="content-section" data-step="skills">
+            <div class="eyebrow">Step 4</div>
+            <h2 class="section-title">Qualifications, skills, and work experience</h2>
+            <p class="section-intro">This section captures qualifications, work history, skills assessment position, and occupation fit.</p>
+            <div class="grid-2">
+              <div class="field"><label>Highest qualification</label><input name="highestQualification" placeholder="Degree / diploma / trade" /></div>
+              <div class="field"><label>Field of study</label><input name="fieldOfStudy" placeholder="Field of study" /></div>
+              <div class="field"><label>Country of qualification</label><input name="qualificationCountry" placeholder="Country" /></div>
+              <div class="field"><label>Qualification directly related to occupation?</label><select name="qualificationRelevant"><option value="">Select</option><option>Yes</option><option>Partly</option><option>No</option><option>Unsure</option></select></div>
+              <div class="field"><label>Skills assessment required?</label><select name="skillsAssessmentNeeded"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+              <div class="field"><label>Skills assessment status</label><select name="skillsAssessment"><option value="">Select</option><option>Completed successfully</option><option>Started</option><option>Not started</option><option>Believe exempt</option><option>Unsure</option></select></div>
+              <div class="field"><label>Skills assessment reference</label><input name="skillsAssessmentRef" placeholder="Reference if available" /></div>
+              <div class="field"><label>Years of relevant paid work experience</label><input name="workYears" placeholder="e.g. 3 years" /></div>
+              <div class="field"><label>At least 1 year in the last 5 years?</label><select name="oneYearRecentExperience"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+              <div class="field"><label>Licensing or registration required?</label><select name="licensingNeeded"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+            </div>
+            <div class="field"><label>Employment history summary</label><textarea name="employmentHistory" placeholder="List employers, dates, role titles, duties, and whether the role matches the nominated occupation."></textarea></div>
+          </div>`
+      },
+      {
+        id: 'english', title: 'English & family', subtitle: 'English, dependants, and insurance',
+        html: `
+          <div class="content-section" data-step="english">
+            <div class="eyebrow">Step 5</div>
+            <h2 class="section-title">English, family unit, and health insurance</h2>
+            <p class="section-intro">This step covers English position, accompanying family members, and health insurance readiness.</p>
+            <div class="grid-2">
+              <div class="field"><label>English status</label><select name="englishStatus"><option value="">Select</option><option>Test completed</option><option>Planning to take test</option><option>Exempt</option><option>Unsure</option></select></div>
+              <div class="field"><label>Test type / exemption basis</label><input name="englishType" placeholder="IELTS / PTE / exemption basis" /></div>
+              <div class="field"><label>English result details</label><input name="englishScore" placeholder="e.g. IELTS 6 in each band" /></div>
+              <div class="field"><label>Including spouse or partner?</label><select name="includePartner"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+              <div class="field"><label>Including dependent children?</label><select name="includeChildren"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+              <div class="field"><label>Health insurance position</label><select name="healthInsurance"><option value="">Select</option><option>Already arranged</option><option>Will arrange before grant</option><option>Employer will arrange</option><option>Unsure</option></select></div>
+            </div>
+            <div class="field"><label>Family details if applicable</label><textarea name="familyDetails" placeholder="List partner and children, ages, location, and whether they will be included."></textarea></div>
+          </div>`
+      },
+      {
+        id: 'compliance', title: 'Compliance', subtitle: 'Visa history and concerns',
+        html: `
+          <div class="content-section" data-step="compliance">
+            <div class="eyebrow">Step 6</div>
+            <h2 class="section-title">Compliance, character, and visa history</h2>
+            <p class="section-intro">Capture visa compliance, sponsorship payment issues, refusals, cancellations, and any character or health concerns that may affect the assessment.</p>
+            <div class="grid-2">
+              <div class="field"><label>Complied with previous visa conditions?</label><select name="visaCompliance"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+              <div class="field"><label>Paid or asked to pay for sponsorship / nomination?</label><select name="sponsorshipPaymentIssue"><option value="">Select</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
+              <div class="field"><label>Any visa refusal or cancellation history?</label><select name="returnIssue"><option value="">Select</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
+              <div class="field"><label>Any character or health concerns?</label><select name="characterIssues"><option value="">Select</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
+              <div class="field"><label>Genuine intention to work for the sponsor in the nominated role?</label><select name="genuinePosition"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+              <div class="field"><label>Will you work only for the approved sponsor in the nominated occupation?</label><select name="workForSponsor"><option value="">Select</option><option>Yes</option><option>No</option><option>Unsure</option></select></div>
+            </div>
+            <div class="field"><label>Additional compliance details</label><textarea name="complianceDetails" placeholder="Provide details of any overstay, refusal, cancellation, breach, police issue, or relevant concern."></textarea></div>
+          </div>`
+      },
+      {
+        id: 'documents', title: 'Documents', subtitle: 'Supporting evidence and notes',
+        html: `
+          <div class="content-section" data-step="documents">
+            <div class="eyebrow">Step 7</div>
+            <h2 class="section-title">Supporting documents and final case notes</h2>
+            <p class="section-intro">This helps your team understand document readiness before the PDF advice letter is prepared.</p>
+            <div class="field"><label>Documents already available</label>
+              <div class="inline-options">
+                <label class="pill"><input type="checkbox" name="docsReady" value="Passport" />Passport</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="CV" />CV</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="Employment references" />Employment references</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="Qualification documents" />Qualification documents</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="English test result" />English test result</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="Skills assessment" />Skills assessment</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="Registration / licence" />Registration / licence</label>
+                <label class="pill"><input type="checkbox" name="docsReady" value="Health insurance evidence" />Health insurance evidence</label>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Valid passport available?</label><select name="passportReady"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+              <div class="field"><label>Current CV / resume available?</label><select name="cvReady"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+              <div class="field"><label>Employment references available?</label><select name="employmentRefs"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+              <div class="field"><label>Qualification documents available?</label><select name="qualificationDocs"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+            </div>
+            <div class="field"><label>Additional notes for Bircan Migration</label><textarea name="extraNotes" placeholder="Add any timing issues, urgent concerns, prior applications, or anything else relevant to the assessment."></textarea></div>
+          </div>`
+      },
+      {
+        id: 'review', title: 'Review & pay', subtitle: 'Declaration and Stripe handoff',
+        html: `
+          <div class="content-section" data-step="review">
+            <div class="eyebrow">Step 8</div>
+            <h2 class="section-title">Review, declaration, and payment</h2>
+            <p class="section-intro">The final step lets the client review their details, confirm the declaration, and proceed to the secure payment stage.</p>
+            <div class="review-box">
+              <h4>Assessment summary</h4>
+              <div id="reviewSummary">Complete the form and your summary will appear here automatically.</div>
+            </div>
+            <div class="declaration">
+              <input type="checkbox" id="declarationCheck" style="width:18px; height:18px; margin-top:3px;" />
+              <label for="declarationCheck" style="font-size:14px; line-height:1.7; color:var(--text);">I confirm that the information provided is true and complete to the best of my knowledge, and I understand this is a preliminary paid visa assessment that leads to a Bircan Migration PDF advice letter after successful payment.</label>
+            </div>
+            <div style="margin-top:18px;">
+              <button type="button" class="btn btn-primary" id="checkoutBtnFinal" style="width:100%;">Proceed to Secure Payment</button>
+            </div>
+          </div>`
+      }
+    ];
+
+    const sectionsEl = document.getElementById('sections');
+    const stepNavEl = document.getElementById('stepNav');
+    const readinessScoreEl = document.getElementById('readinessScore');
+    const planSummaryEl = document.getElementById('planSummary');
+    const applicantSummaryEl = document.getElementById('applicantSummary');
+    const highlightSummaryEl = document.getElementById('highlightSummary');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const reviewSummaryElGetter = () => document.getElementById('reviewSummary');
+    const statusBox = document.getElementById('statusBox');
+    let currentStep = 0;
+
+    sectionsEl.innerHTML = steps.map(s => s.html).join('');
+    stepNavEl.innerHTML = steps.map((s, i) => `<button type="button" class="step-btn ${i===0?'active':''}" data-index="${i}">${i+1}. ${s.title}<small>${s.subtitle}</small></button>`).join('');
+
+    function sectionNodes(){ return [...document.querySelectorAll('.content-section')]; }
+    function stepButtons(){ return [...document.querySelectorAll('.step-btn')]; }
+
+    function updateVisibleStep() {
+      sectionNodes().forEach((el, i) => el.classList.toggle('active', i === currentStep));
+      stepButtons().forEach((el, i) => el.classList.toggle('active', i === currentStep));
+      document.getElementById('prevBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').style.display = currentStep === steps.length - 1 ? 'none' : 'inline-block';
+      const pct = Math.round((currentStep / (steps.length - 1)) * 100);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = pct + '%';
+      updateSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFormData() {
+      const fd = new FormData(document.getElementById('assessmentForm'));
+      const obj = {};
+      for (const [k, v] of fd.entries()) {
+        if (obj[k]) {
+          if (!Array.isArray(obj[k])) obj[k] = [obj[k]];
+          obj[k].push(v);
+        } else obj[k] = v;
+      }
+      return obj;
+    }
+
+    function updatePlanCards() {
+      document.querySelectorAll('.choice').forEach(choice => {
+        const input = choice.querySelector('input[type="radio"]');
+        if (input && input.name === 'servicePlan') choice.classList.toggle('selected', input.checked);
+      });
+    }
+
+    function updatePills() {
+      document.querySelectorAll('.pill').forEach(pill => {
+        const input = pill.querySelector('input');
+        if (input?.type === 'radio') pill.classList.toggle('active', input.checked);
+        if (input?.type === 'checkbox') pill.classList.toggle('active', input.checked);
+      });
+    }
+
+    function summarizeLines(lines) {
+      return lines.map(([label, value]) => `<div class="summary-line"><span>${label}</span><span>${value || '—'}</span></div>`).join('');
+    }
+
+    function updateSummary() {
+      const d = getFormData();
+      const fields = [...document.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]), select, textarea')];
+      const filled = fields.filter(f => String(f.value || '').trim()).length;
+      const checked = [...document.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked')].length;
+      const total = fields.length + 20;
+      const score = Math.max(0, Math.min(100, Math.round(((filled + checked) / total) * 100)));
+      readinessScoreEl.textContent = `${score}%`;
+
+      const planInput = document.querySelector('input[name="servicePlan"]:checked');
+      planSummaryEl.innerHTML = planInput ? summarizeLines([
+        ['Plan', planInput.dataset.label],
+        ['Price', `$${planInput.dataset.price}`],
+        ['Visa subclass', '482']
+      ]) : 'No plan selected yet.';
+
+      applicantSummaryEl.innerHTML = summarizeLines([
+        ['Name', d.fullName],
+        ['Email', d.email],
+        ['Location', d.location],
+        ['Citizenship', d.citizenship],
+        ['Occupation', d.occupation]
+      ]);
+
+      const docs = Array.isArray(d.docsReady) ? d.docsReady.join(', ') : (d.docsReady || 'None selected yet');
+      highlightSummaryEl.innerHTML = summarizeLines([
+        ['Sponsor', d.hasSponsor],
+        ['Nomination', d.nominationStatus],
+        ['Stream', d.stream],
+        ['English', d.englishStatus],
+        ['Documents', docs]
+      ]);
+
+      const review = reviewSummaryElGetter();
+      if (review) {
+        review.innerHTML = `
+          <div class="summary-line"><span>Client</span><span>${d.fullName || '—'}</span></div>
+          <div class="summary-line"><span>Email</span><span>${d.email || '—'}</span></div>
+          <div class="summary-line"><span>Plan</span><span>${planInput ? `${planInput.dataset.label} — $${planInput.dataset.price}` : '—'}</span></div>
+          <div class="summary-line"><span>Sponsor available</span><span>${d.hasSponsor || '—'}</span></div>
+          <div class="summary-line"><span>Occupation</span><span>${d.occupation || '—'}</span></div>
+          <div class="summary-line"><span>Nomination</span><span>${d.nominationStatus || '—'}</span></div>
+          <div class="summary-line"><span>Experience</span><span>${d.workYears || '—'}</span></div>
+          <div class="summary-line"><span>English</span><span>${d.englishStatus || '—'}</span></div>
+          <div class="summary-line"><span>Dependants</span><span>${d.includePartner || '—'} / ${d.includeChildren || '—'}</span></div>
+        `;
+      }
+    }
+
+    function requiredComplete() {
+      const d = getFormData();
+      const required = ['fullName','email','phone','citizenship','location','employerName','occupation','stream'];
+      return !required.find(key => !String(d[key] || '').trim());
+    }
+
+    async function proceedToPayment(evt) {
+      if (evt) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+
+      const plan = document.querySelector('input[name="servicePlan"]:checked');
+      const declarationChecked = document.getElementById('declarationCheck')?.checked;
+
+      if (!plan) {
+        statusBox.className = 'status warn show';
+        statusBox.textContent = 'Please select a payment plan before proceeding to Stripe.';
+        return false;
+      }
+      if (!requiredComplete()) {
+        statusBox.className = 'status error show';
+        statusBox.textContent = 'Please complete the core assessment details before proceeding to payment.';
+        return false;
+      }
+      if (!declarationChecked) {
+        statusBox.className = 'status warn show';
+        statusBox.textContent = 'Please confirm the declaration before proceeding to payment.';
+        return false;
+      }
+
+      statusBox.className = 'status ok show';
+      statusBox.textContent = 'Submitting your assessment and creating secure payment session...';
+
+      const d = getFormData();
+      const payload = {
+        subclass: 'Subclass 482',
+        plan: plan.value,
+        client: {
+          fullName: d.fullName || '',
+          email: d.email || '',
+          phone: d.phone || '',
+          dob: d.dob || '',
+          nationality: d.citizenship || ''
+        },
+        answers: Object.entries(d).map(([question, answer]) => ({ question, answer })),
+        metadata: {
+          page: 'subclass-482-assessment',
+          theme: 'bircan-white-navy-blue',
+          frontendHost: window.location.origin
+        }
+      };
+
+      try {
+        const submitRes = await fetch(`${BACKEND_BASE_URL}/api/assessment/submit`, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const submitData = await submitRes.json().catch(() => ({}));
+        if (!submitRes.ok || !submitData.ok || !submitData.submissionId) {
+          throw new Error(submitData.error || `Assessment submission failed (${submitRes.status}).`);
+        }
+
+        const paymentRes = await fetch(`${BACKEND_BASE_URL}/api/payments/create-checkout-session`, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ submissionId: submitData.submissionId })
+        });
+
+        const paymentData = await paymentRes.json().catch(() => ({}));
+        if (!paymentRes.ok || !paymentData.ok || !paymentData.url) {
+          throw new Error(paymentData.error || `Stripe session could not be created (${paymentRes.status}).`);
+        }
+
+        statusBox.className = 'status ok show';
+        statusBox.textContent = 'Redirecting to secure payment...';
+        window.location.assign(paymentData.url);
+        return false;
+      } catch (err) {
+        statusBox.className = 'status error show';
+        statusBox.textContent = err.message || 'An unexpected error occurred while creating payment.';
+        return false;
+      }
+    }
+
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'servicePlan') updatePlanCards();
+      updatePills();
+      updateSummary();
+    });
+
+    document.addEventListener('input', updateSummary);
+
+    stepNavEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.step-btn');
+      if (!btn) return;
+      currentStep = Number(btn.dataset.index);
+      updateVisibleStep();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentStep = Math.max(0, currentStep - 1);
+      updateVisibleStep();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentStep < steps.length - 1) currentStep += 1;
+      updateVisibleStep();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const data = getFormData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bircan-subclass-482-assessment-draft.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('checkoutBtnFinal').addEventListener('click', proceedToPayment);
+    document.getElementById('assessmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    });
+
+    const TEST_PROFILE_KEY = 'bircan482TestProfile';
+    const DEFAULT_TEST_DATA = {
+      servicePlan: 'instant',
+      fullName: 'John Smith',
+      email: 'john.smith@testmail.com',
+      phone: '+61412345678',
+      dob: '1990-05-14',
+      citizenship: 'United Kingdom',
+      residenceCountry: 'United Kingdom',
+      location: 'Outside Australia',
+      currentVisa: 'Outside Australia',
+      hasSponsor: 'Yes',
+      employerName: 'Tech Solutions Pty Ltd',
+      nominationStatus: 'Lodged and pending',
+      stream: 'Core Skills',
+      occupation: 'Software Engineer',
+      occupationList: 'Core Skills Occupation List',
+      salary: '95000',
+      employmentLocation: 'Sydney, NSW',
+      startDate: '2026-06-01',
+      sponsorshipNotes: 'Employer is an established IT company in Sydney. Nomination lodged and pending. Role aligns with Software Engineer occupation.',
+      highestQualification: 'Bachelor Degree',
+      fieldOfStudy: 'Computer Science',
+      qualificationCountry: 'United Kingdom',
+      qualificationRelevant: 'Yes',
+      skillsAssessmentNeeded: 'Yes',
+      skillsAssessment: 'Completed successfully',
+      skillsAssessmentRef: 'ACS123456',
+      workYears: '5 years',
+      oneYearRecentExperience: 'Yes',
+      licensingNeeded: 'No',
+      employmentHistory: 'Worked as Software Engineer at ABC Tech (2019-2023) and XYZ Digital (2023-Present). Duties include backend development, APIs, and system design.',
+      englishStatus: 'Test completed',
+      englishType: 'IELTS',
+      englishScore: 'IELTS 7.0 overall',
+      includePartner: 'Yes',
+      includeChildren: 'No',
+      healthInsurance: 'Will arrange before grant',
+      familyDetails: 'Married, spouse will be included in the application. No children.',
+      visaCompliance: 'Yes',
+      sponsorshipPaymentIssue: 'No',
+      returnIssue: 'No',
+      characterIssues: 'No',
+      genuinePosition: 'Yes',
+      workForSponsor: 'Yes',
+      complianceDetails: 'No previous visa issues. Clean immigration and character history.',
+      docsReady: ['Passport','CV','Employment references','Qualification documents','English test result','Skills assessment'],
+      passportReady: 'Yes',
+      cvReady: 'Yes',
+      employmentRefs: 'Yes',
+      qualificationDocs: 'Yes',
+      extraNotes: 'Client ready to proceed immediately after nomination approval.'
+    };
+
+    function getSavedTestProfile() {
+      try {
+        const raw = localStorage.getItem(TEST_PROFILE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getActiveTestProfile() {
+      const saved = getSavedTestProfile() || {};
+      return { ...DEFAULT_TEST_DATA, ...saved };
+    }
+
+    function setFieldValue(name, value) {
+      const fields = document.querySelectorAll(`[name="${name}"]`);
+      if (!fields.length) return;
+      const first = fields[0];
+
+      if (first.type === 'radio') {
+        [...fields].forEach(el => {
+          el.checked = String(el.value) === String(value);
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return;
+      }
+
+      if (first.type === 'checkbox') {
+        const values = Array.isArray(value) ? value.map(String) : [String(value)];
+        [...fields].forEach(el => {
+          el.checked = values.includes(String(el.value));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return;
+      }
+
+      first.value = value;
+      first.dispatchEvent(new Event('input', { bubbles: true }));
+      first.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function syncToolbarFromProfile(profile) {
+      const fullName = document.getElementById('testFullName');
+      const email = document.getElementById('testEmail');
+      const phone = document.getElementById('testPhone');
+      if (fullName) fullName.value = profile.fullName || '';
+      if (email) email.value = profile.email || '';
+      if (phone) phone.value = profile.phone || '';
+    }
+
+    function getToolbarProfileOverrides() {
+      return {
+        fullName: document.getElementById('testFullName')?.value?.trim() || DEFAULT_TEST_DATA.fullName,
+        email: document.getElementById('testEmail')?.value?.trim() || DEFAULT_TEST_DATA.email,
+        phone: document.getElementById('testPhone')?.value?.trim() || DEFAULT_TEST_DATA.phone
+      };
+    }
+
+    function loadDummyTestData() {
+      const profile = { ...getActiveTestProfile(), ...getToolbarProfileOverrides() };
+      Object.entries(profile).forEach(([name, value]) => setFieldValue(name, value));
+      const declaration = document.getElementById('declarationCheck');
+      if (declaration) declaration.checked = true;
+      updatePlanCards(); updatePills(); updateSummary();
+      statusBox.className = 'status ok show';
+      statusBox.textContent = 'Dummy test answers loaded. This page is ready to submit to Stripe and your backend.';
+    }
+
+    function saveTestProfile() {
+      const profile = { ...getActiveTestProfile(), ...getToolbarProfileOverrides() };
+      localStorage.setItem(TEST_PROFILE_KEY, JSON.stringify(profile));
+      statusBox.className = 'status ok show';
+      statusBox.textContent = 'Saved test profile for repeat backend runs on this browser.';
+    }
+
+    function resetSavedTestProfile() {
+      localStorage.removeItem(TEST_PROFILE_KEY);
+      syncToolbarFromProfile(DEFAULT_TEST_DATA);
+      statusBox.className = 'status warn show';
+      statusBox.textContent = 'Saved test profile cleared. Default dummy data will be used on the next load.';
+    }
+
+    function jumpToReview() { currentStep = steps.length - 1; updateVisibleStep(); }
+
+    document.getElementById('loadTestDataBtn')?.addEventListener('click', loadDummyTestData);
+    document.getElementById('saveTestProfileBtn')?.addEventListener('click', saveTestProfile);
+    document.getElementById('clearSavedTestBtn')?.addEventListener('click', resetSavedTestProfile);
+    document.getElementById('jumpToReviewBtn')?.addEventListener('click', () => { loadDummyTestData(); jumpToReview(); });
+    document.getElementById('payNowTestBtn')?.addEventListener('click', async () => { loadDummyTestData(); jumpToReview(); await proceedToPayment(); });
+
+    syncToolbarFromProfile(getActiveTestProfile());
+    updatePlanCards(); updatePills(); updateVisibleStep();
+  </script>
+</body>
+</html>
